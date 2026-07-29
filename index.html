@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | [Blogr]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Karla:ital,wght@0,200..800;1,200..800&family=Outfit:wght@100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=Young+Serif&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Karla:ital,wght@0,200..800;1,200..800&family=Outfit:wght@100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Young+Serif&display=swap"
+    rel="stylesheet">
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution {
+      font-size: 0.6875rem;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    body {
+      margin: 0px;
+      padding: 0px;
+      box-sizing: border-box;
+      font-family: "Overpass", sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+      line-height: 2;
+    }
+
+    .hero {
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background: linear-gradient(to right, hsl(13, 100%, 72%), hsl(353, 100%, 62%)),
+        url(./images/bg-pattern-intro-desktop.svg);
+      padding: 30px 150px;
+      border-radius: 0px 0px 0px 100px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Ubuntu", sans-serif;
+    }
+
+    button {
+      font-family: "Ubuntu", sans-serif;
+
+    }
+
+    li {
+      list-style: none;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .navbar-options {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .menu-mobile {
+      display: none;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown img {
+      transition: transform 0.5s ease;
+    }
+
+    .dropdown:hover img {
+      transform: rotate(180deg);
+    }
+
+    .dropdown a {
+      color: white;
+      text-decoration-line: none;
+      padding: 20px 15px;
+    }
+
+    .dropdown:hover a {
+      text-decoration-line: underline;
+    }
+
+    .dropdown:hover,
+    .dropdown-content:hover {
+      .dropdown-content {
+        display: block;
+      }
+    }
+
+    .dropdown-content {
+      background-color: white;
+      padding: 25px 60px 25px 25px;
+      text-align: left;
+      position: absolute;
+      top: 130%;
+      left: -10%;
+      border-radius: 5px;
+      display: none;
+      width: 100%;
+    }
+
+    .dropdown-content>li {
+      margin: 10px 0px;
+      color: hsl(207, 13%, 34%);
+      font-weight: 600;
+    }
+
+    .dropdown-content>li:hover {
+      color: hsl(240, 10%, 16%);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #login-btn,
+    #signup-btn {
+      border: none;
+      font-size: 16px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    #login-btn {
+      background: transparent;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    #login-btn:hover {
+      cursor: pointer;
+    }
+
+    #signup-btn {
+      padding: 10px 30px;
+      background-color: white;
+      color: hsl(353, 100%, 62%);
+      font-weight: 600;
+    }
+
+    #signup-btn:hover {
+      color: white;
+      background-color: hsl(355, 100%, 74%);
+      cursor: pointer;
+    }
+
+    .hero-text {
+      text-align: center;
+      color: white;
+      padding: 60px 0px 0px;
+      margin: 0px;
+      font-weight: 600;
+      font-size: 3rem;
+    }
+
+    .hero-subtext {
+      text-align: center;
+      color: white;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 25px 0px 50px
+    }
+
+    .start-btn {
+      padding: 15px 20px;
+      background-color: white;
+      color: hsl(353, 100%, 62%);
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .start-btn:hover {
+      background-color: hsl(355, 100%, 74%);
+      color: white;
+      cursor: pointer;
+    }
+
+    .learn-btn {
+      background: transparent;
+      border: white 1px solid;
+      border-radius: 20px;
+      color: white;
+      padding: 15px 20px;
+      font-weight: 600;
+    }
+
+    .learn-btn:hover {
+      background-color: white;
+      color: hsl(353, 100%, 62%);
+      cursor: pointer;
+    }
+
+    .sect1 {
+      width: 100%;
+      margin-top: 120px;
+      height: 800px;
+    }
+
+    .sect1-alltext {
+      width: 40%;
+      margin-left: 150px;
+      margin-top: 20px;
+    }
+
+    .sect1-alltext>div>h3 {
+      margin-bottom: 15px;
+    }
+
+    .sect1-alltext p {
+      font-weight: 400;
+    }
+
+    .sect1-text1 {
+      margin-bottom: 40px;
+    }
+
+    .sect1>h2 {
+      text-align: center;
+      font-size: 34px;
+      color: hsl(208, 49%, 24%);
+    }
+
+    .sect1-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 70px;
+      height: auto;
+      color: hsl(207, 13%, 34%);
+      font-weight: 300;
+    }
+
+    .sect1-content img {
+      height: 95%;
+      width: 60%;
+      position: absolute;
+      top: 64dvh;
+      left: 57dvw;
+    }
+
+    .sect1-image-desktop {
+      display: block;
+    }
+
+    .sect1-image-mobile {
+      display: none;
+    }
+
+    .sect1-content h3 {
+      font-size: 20px;
+    }
+
+    .sect2 {
+      background: linear-gradient(to right, hsl(237, 17%, 21%), hsl(237, 23%, 31%));
+      color: white;
+      z-index: -2;
+      position: relative;
+      height: 400px;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 0px 100px 0px 100px;
+    }
+
+    .hidden-overflow {
+      overflow: hidden;
+      position: relative;
+      width: 1000px;
+      height: 400px;
+    }
+
+    .circle-img {
+      position: absolute;
+      top: -135%;
+      left: -19%;
+      scale: 1.1;
+    }
+
+    .phone-img {
+      position: absolute;
+      top: -18%;
+      left: 10%;
+    }
+
+    .sect2-text1 {
+      width: 40%;
+      margin-right: 120px;
+      position: absolute;
+      z-index: 2;
+      top: 25%;
+      left: 55%;
+    }
+
+    .sect2-text1>h2 {
+      font-size: 36px;
+      margin: 0px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .sect2-text1 p {
+      margin: 0px;
+    }
+
+    .sect3 {
+      width: 100%;
+      margin-top: 120px;
+      height: 680px;
+      margin-top: 220px;
+    }
+
+    .sect3-alltext {
+      width: 40%;
+      margin-right: 150px;
+      margin-top: 20px;
+      position: absolute;
+      right: -5%;
+    }
+
+    .sect3-alltext>div>h3 {
+      margin-bottom: 15px;
+      font-size: 20px
+    }
+
+    .sect3-alltext p {
+      font-weight: 400;
+    }
+
+    .sect3-text1 {
+      margin-bottom: 40px;
+    }
+
+    .sect3>h2 {
+      text-align: center;
+      font-size: 34px;
+      color: hsl(208, 49%, 24%);
+    }
+
+    .sect3-content {
+      display: flex;
+      gap: 70px;
+      height: auto;
+      color: hsl(207, 13%, 34%);
+      font-weight: 300;
+    }
+
+    .sect3-content img {
+      height: 95%;
+      width: 70%;
+      position: absolute;
+      left: -15%;
+      top: 220%;
+    }
+
+    .sect3-content img:nth-child(2) {
+      display: block;
+    }
+
+    .sect3-content img:nth-child(1) {
+      display: none;
+    }
+
+    .sect3-content h3 {
+      color: hsl(208, 49%, 24%);
+      font-size: 20px;
+    }
+
+    footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      background-color: hsl(240, 10%, 16%);
+      color: white;
+      padding: 30px 20px;
+      border-radius: 0px 100px 0px 0px;
+    }
+
+    footer ul {
+      padding: 0px;
+      flex: 1;
+    }
+
+    footer img {
+      align-self: flex-start;
+      margin-top: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: 300;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        width: 100dvw;
+      }
+
+      .hero {
+        width: 100dvw;
+        padding: 6dvh 5dvw 0% 5dvw;
+        border-radius: 0px 0px 0px 100px;
+        height: 100dvh;
+        box-sizing: border-box;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Ubuntu", sans-serif;
+        width: 100%;
+      }
+
+      .navbar-options {
+        display: none;
+      }
+
+      .auth-buttons {
+        display: none;
+      }
+
+      .menu-mobile {
+        display: block;
+      }
+
+      .hero-text {
+        padding: 15dvh 0px 0px;
+        line-height: normal;
+        font-size: 3rem;
+      }
+
+      .hero-subtext {
+        text-align: center;
+        color: white;
+        font-weight: 300;
+        padding-bottom: 7dvh;
+        font-size: 24px;
+      }
+
+      .hero-btns {
+        padding-top: 0;
+      }
+
+      .start-btn {
+        padding: 2dvh 10dvw;
+        border-radius: 30px;
+        font-size: 16px;
+      }
+
+      .learn-btn {
+        border-radius: 30px;
+        padding: 2dvh 10dvw;
+        font-size: 16px;
+      }
+
+      .sect1 {
+        margin-top: 10dvh;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sect1-content img {
+        height: 95%;
+        width: 100%;
+        position: static;
+      }
+
+      .sect1-image-mobile {
+        display: block;
+      }
+
+      .sect1-image-desktop {
+        display: none;
+      }
+
+      .sect1-content {
+        flex-direction: column-reverse;
+        justify-content: space-between;
+        gap: 0px;
+        height: auto;
+      }
+
+      .sect1>h2 {
+        font-size: 30px;
+        text-align: center;
+      }
+
+      .sect1-content h3 {
+        font-size: 24px;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .sect1-alltext {
+        width: 80%;
+        margin: 5% 10%;
+        text-align: center;
+      }
+
+      .sect2 {
+        background: linear-gradient(to bottom, hsl(237, 17%, 21%), hsl(237, 23%, 31%));
+        position: relative;
+        height: 580px;
+        flex-direction: reverse;
+        margin-top: 70%;
+      }
+
+      .hidden-overflow {
+        width: 100dvw;
+        height: 580px;
+        border-radius: 0px 100px 0px 0px;
+      }
+
+      .circle-img {
+        scale: 60%;
+        top: -464px;
+        left: -82dvw;
+      }
+
+      .phone-img {
+        scale: 0.70;
+        top: -319px;
+        left: -22dvw;
+      }
+
+      .sect2-text1 {
+        width: 90%;
+        margin: 34dvh 5dvw 75px 5dvw;
+        text-align: center;
+        top: -50px;
+        left: 0px;
+      }
+
+      .sect2-text1>h2 {
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .sect3 {
+        margin-top: 20%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sect3-alltext {
+        width: 80%;
+        margin: 5% 10% 20% 10%;
+        text-align: center;
+        position: static;
+      }
+
+      .sect3-alltext>div>h3 {
+        font-size: 24px;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .sect3-content {
+        flex-direction: column;
+        gap: 0px;
+      }
+
+      .sect3-content img {
+        height: 95%;
+        width: 100%;
+        position: static;
+      }
+
+      .sect3-content img:nth-child(2) {
+        display: none;
+      }
+
+      .sect3-content img:nth-child(1) {
+        display: block;
+      }
+
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      footer img {
+        align-self: center;
+        margin: 17% 0%;
+      }
+    }
+
+    @media (max-width:1200px) {
+      .sect1-content img {
+      top: 85dvh;
+    }
+
+    .phone-img {
+      top: -70px;
+      left: 7dvw;
+      }
+
+      .sect3-content img {
+      height: 95%;
+      width: 70%;
+      position: absolute;
+      left: -15%;
+      top: 270%;
+    }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <nav>
+      <div class="navbar-left">
+        <img src="./images/logo.svg" alt="company-logo">
+        <ul class="navbar-options">
+          <li class="dropdown"><a href="">Product</a><img src="./images/icon-arrow-light.svg" alt="dropdown-arrow">
+
+            <ul class="dropdown-content">
+              <li>Overview</li>
+              <li>Pricing</li>
+              <li>Marketplace</li>
+              <li>Features</li>
+              <li>Integrations</li>
+            </ul>
+
+          </li>
+
+          <li class="dropdown"><a href="">Company</a><img src="./images/icon-arrow-light.svg" alt="dropdown-arrow">
+
+            <ul class="dropdown-content">
+              <li>About</li>
+              <li>Team</li>
+              <li>Blog</li>
+              <li>Careers</li>
+            </ul>
+
+          </li>
+
+          <li class="dropdown"><a href="">Connect</a><img src="./images/icon-arrow-light.svg" alt="dropdown-arrow">
+
+            <ul class="dropdown-content">
+              <li>Contact</li>
+              <li>Newsletter</li>
+              <li>LinkedIn</li>
+            </ul>
+
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-buttons">
+        <button id="login-btn">Login</button>
+        <button id="signup-btn">Sign Up</button>
+      </div>
+
+      <div class="menu-mobile">
+        <img class="menu-icon" src="./images/icon-hamburger.svg" alt="menu-icon">
+      </div>
+    </nav>
+
+    <h1 class="hero-text">A modern publishing platform</h1>
+
+    <p class="hero-subtext">Grow your audience and build your online brand</p>
+
+    <div class="hero-btns">
+      <button class="start-btn">Start for Free</button>
+      <button class="learn-btn">Learn More</button>
+    </div>
+  </div>
+  <div class="sect1">
+    <h2 class="sect1-head">Designed for the future</h2>
+    <div class="sect1-content">
+      <div class="sect1-alltext">
+        <div class="sect1-text1">
+          <h3>Introducing an extensible editor</h3>
+          <p>Blogr features an exceedingly intuitive interface which lets you focus on one thing: creating content.
+            The editor supports management of multiple blogs and allows easy manipulation of embeds such as images,
+            videos, and Markdown. Extensibility with plugins and themes provide easy ways to add functionality or
+            change the looks of a blog.</p>
+        </div>
+        <div class="sect1-text2">
+          <h3>Robust content management</h3>
+          <p>Flexible content management enables users to easily move through posts. Increase the usability of your blog
+            by adding customized categories, sections, format, or flow. With this functionality, you’re in full control.
+          </p>
+        </div>
+      </div>
+      <img class="sect1-image-mobile" src="./images/illustration-editor-mobile.svg" alt="editor-desktop-mobile">
+      <img class="sect1-image-desktop" src="./images/illustration-editor-desktop.svg" alt="editor-desktop">
+    </div>
+  </div>
+  <div class="sect2">
+    <div>
+      <div class="hidden-overflow"><img class="circle-img" src="./images/bg-pattern-circles.svg" alt="circle-image">
+      </div>
+      <div class="shown-overflow"><img class="phone-img" src="./images/illustration-phones.svg" alt="phone-image"></div>
+    </div>
+    <div class="sect2-text1">
+      <h2>State of the Art Infrastructure</h2>
+      <p>With reliability and speed in mind, worldwide data centers provide the backbone for ultra-fast connectivity.
+        This ensures your site will load instantly, no matter where your readers are, keeping your site competitive.
+      </p>
+    </div>
+  </div>
+  <div class="sect3">
+    <div class="sect3-content">
+      <img src="./images/illustration-laptop-mobile.svg" alt="laptop-image-mobile">
+      <img src="./images/illustration-laptop-desktop.svg" alt="laptop-image">
+      <div class="sect3-alltext">
+        <div class="sect3-text1">
+          <h3>Free, open, simple</h3>
+          <p>Blogr is a free and open source application backed by a large community of helpful developers. It supports
+            features such as code syntax highlighting, RSS feeds, social media integration, third-party commenting
+            tools,
+            and works seamlessly with Google Analytics. The architecture is clean and is relatively easy to learn.</p>
+        </div>
+        <div class="sect3-text2">
+          <h3>Powerful tooling</h3>
+          <p>Batteries included. We built a simple and straightforward CLI tool that makes customization and deployment
+            a
+            breeze,
+            but
+            capable of producing even the most complicated sites.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <img src="./images/logo.svg" alt="company-logo">
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="">Overview</a></li>
+        <li><a href="">Pricing</a></li>
+        <li><a href="">Marketplace</a></li>
+        <li><a href="">Features</a></li>
+        <li><a href="">Integrations</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="">About</a></li>
+        <li><a href="">Team</a></li>
+        <li><a href="">Blog</a></li>
+        <li><a href="">Careers</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="">Contact</a></li>
+        <li><a href="">Newsletter</a></li>
+        <li><a href="">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+
+</html>
